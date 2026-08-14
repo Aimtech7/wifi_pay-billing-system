@@ -1,0 +1,44 @@
+# Secrets & Sensitive Keys
+wg0-client-wifipay.conf
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+
+# Binaries & Archives
+*.npk
+*.exe
+*.zip
+*.7z
+*.iso
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node & Frontend Build Artifacts
+node_modules/
+dist/
+build/
+
+# Database & Cache Data Directories
+pgdata/
+redisdata/
+
+# IDE & OS Metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

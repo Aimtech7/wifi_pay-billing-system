@@ -69,7 +69,8 @@ class VoucherService:
         self,
         code: str,
         mac_address: str,
-        router_identifier: str = "TEST-ROUTER-001"
+        router_identifier: str = "TEST-ROUTER-001",
+        phone_number: Optional[str] = None
     ) -> Dict[str, Any]:
         """
         Redeems a prepaid voucher code with pessimistic row locking (with_for_update)
@@ -100,7 +101,7 @@ class VoucherService:
         router = r_res.scalar_one_or_none()
 
         # Customer & Device setup
-        v_phone = f"254700{uuid.uuid4().hex[:6]}"
+        v_phone = phone_number or f"254700{uuid.uuid4().hex[:6]}"
         c_res = await self.db.execute(select(Customer).where(Customer.phone_number == v_phone))
         customer = c_res.scalar_one_or_none()
         if not customer:
@@ -171,5 +172,8 @@ class VoucherService:
             "status": "ACTIVE",
             "subscription_id": str(subscription.id),
             "expires_at": expires_at.isoformat(),
-            "mac_address": mac_clean
+            "mac_address": mac_clean,
+            "package_name": package.name if package else "Standard Voucher Plan",
+            "duration": package.duration if package else 1,
+            "duration_unit": package.duration_unit if package else "HOURS"
         }

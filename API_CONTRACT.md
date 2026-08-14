@@ -170,3 +170,20 @@ This document specifies the exact API contract required by the existing captive 
   "title": "Special Local Promotion"
 }
 ```
+
+---
+
+## 2. Aimtech FastAPI Captive Portal API Contract (`/api/v1/portal/*`)
+
+The new FastAPI backend replaces all legacy PHP routes (`_route=wifipay2`, `_route=wifipay`, etc.) with REST endpoints.
+
+| Route | Method | Description |
+| :--- | :--- | :--- |
+| `/api/v1/portal/init` | `POST` | Portal initialization, router validation, dynamic package catalog |
+| `/api/v1/portal/packages` | `GET` | Fetch active package catalog |
+| `/api/v1/portal/pay` | `POST` | M-Pesa STK push initiation with server-side price validation |
+| `/api/v1/portal/payments/{id}` | `GET` | Payment status & provisioning state polling |
+| `/api/v1/portal/vouchers/redeem` | `POST` | Atomic prepaid voucher PIN redemption |
+| `/api/v1/portal/reconnect` | `POST` | Active subscription reconnection |
+| `/api/v1/portal/status` | `GET` | Connection status for `status.html` |
+

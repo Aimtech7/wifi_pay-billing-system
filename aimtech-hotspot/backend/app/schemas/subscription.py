@@ -11,6 +11,7 @@ class SubscriptionResponse(BaseModel):
     device_id: Optional[uuid.UUID] = None
     router_id: Optional[uuid.UUID] = None
     status: str
+    provisioning_status: str
     started_at: datetime
     expires_at: datetime
     data_limit: int

@@ -19,7 +19,7 @@ async def test_router_registration_and_secret_encryption(client: AsyncClient, db
         "location": "Kitale Branch 1",
         "host": "192.168.88.1",
         "port": 8728,
-        "management_ip": "10.66.148.49",
+        "management_ip": "10.5.50.1",
         "management_port": 443,
         "api_protocol": "REST",
         "api_username": "aimtech_admin",
@@ -102,3 +102,31 @@ async def test_router_health_endpoint(client: AsyncClient, db_session: AsyncSess
     data = res.json()
     assert data["router_identifier"] == "RTR-HEALTH-001"
     assert data["status"] == "ONLINE"
+
+
+@pytest.mark.asyncio
+async def test_router_password_rotation(client: AsyncClient, db_session: AsyncSession, seed_test_db: dict):
+    admin = seed_test_db["admin"]
+    token = create_access_token(subject=admin.id)
+    auth_headers = {"Authorization": f"Bearer {token}"}
+
+    router = Router(
+        name="Rotation Router",
+        router_identifier="RTR-ROTATE-001",
+        api_password="old_password_123"
+    )
+    db_session.add(router)
+    await db_session.commit()
+
+    # Update password via PATCH
+    update_res = await client.patch(
+        f"/api/v1/routers/{router.id}",
+        json={"api_password": "new_rotated_password_999"},
+        headers=auth_headers
+    )
+    assert update_res.status_code == 200
+
+    await db_session.refresh(router)
+    assert router.api_password == "new_rotated_password_999"
+    assert decrypt_secret(router.encrypted_api_password) == "new_rotated_password_999"
+

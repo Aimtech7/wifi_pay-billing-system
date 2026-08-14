@@ -1,0 +1,5 @@
+{
+  "title": "Aimtech Hotspot",
+  "version": "2.0.0",
+  "note": "Package pricing and limits are loaded dynamically from Aimtech WiFiPay Backend API."
+}

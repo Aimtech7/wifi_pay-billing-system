@@ -1,41 +1,49 @@
-from typing import Dict, Any
+from typing import Dict, Any, List
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func
 
 from app.db.session import get_db
-from app.db.models.payment import Payment
-from app.db.models.customer import Customer
-from app.db.models.session import UserSession
-from app.api.v1.auth import get_current_admin
 from app.db.models.admin_user import AdminUser
+from app.services.revenue_service import RevenueService
+from app.api.v1.auth import get_current_admin
 
-router = APIRouter()
+router = APIRouter(prefix="/reports", tags=["Reports & Revenue Ledger"])
 
 @router.get("/summary")
-async def get_dashboard_summary(
+async def get_reports_summary(
     db: AsyncSession = Depends(get_db),
-    current_admin: AdminUser = Depends(get_current_admin)
-) -> Dict[str, Any]:
-    """Admin dashboard revenue and session metrics summary."""
-    # Total Revenue
-    stmt_rev = select(func.coalesce(func.sum(Payment.amount), 0)).where(Payment.status == "SUCCESS")
-    res_rev = await db.execute(stmt_rev)
-    total_revenue = float(res_rev.scalar())
+    admin: AdminUser = Depends(get_current_admin)
+):
+    """Calculates overall financial revenue summary (Admin)."""
+    rev_service = RevenueService(db)
+    return await rev_service.get_summary()
 
-    # Total Customers
-    stmt_cust = select(func.count(Customer.id))
-    res_cust = await db.execute(stmt_cust)
-    total_customers = int(res_cust.scalar())
+@router.get("/revenue/daily")
+async def get_daily_revenue(
+    days: int = 30,
+    db: AsyncSession = Depends(get_db),
+    admin: AdminUser = Depends(get_current_admin)
+):
+    """Returns daily aggregated gross revenue (Admin)."""
+    rev_service = RevenueService(db)
+    return await rev_service.get_daily_revenue(days=days)
 
-    # Active Sessions
-    stmt_sess = select(func.count(UserSession.id)).where(UserSession.status == "ACTIVE")
-    res_sess = await db.execute(stmt_sess)
-    active_sessions = int(res_sess.scalar())
+@router.get("/revenue/weekly")
+async def get_weekly_revenue(
+    weeks: int = 12,
+    db: AsyncSession = Depends(get_db),
+    admin: AdminUser = Depends(get_current_admin)
+):
+    """Returns weekly aggregated gross revenue (Admin)."""
+    rev_service = RevenueService(db)
+    return await rev_service.get_weekly_revenue(weeks=weeks)
 
-    return {
-        "total_revenue": total_revenue,
-        "currency": "KES",
-        "total_customers": total_customers,
-        "active_sessions": active_sessions
-    }
+@router.get("/revenue/monthly")
+async def get_monthly_revenue(
+    months: int = 12,
+    db: AsyncSession = Depends(get_db),
+    admin: AdminUser = Depends(get_current_admin)
+):
+    """Returns monthly aggregated gross revenue (Admin)."""
+    rev_service = RevenueService(db)
+    return await rev_service.get_monthly_revenue(months=months)

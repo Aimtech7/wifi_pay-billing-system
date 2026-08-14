@@ -1,0 +1,22 @@
+{
+  "name": "hotspotlogin",
+  "description": "Use this to Update your price and Logos on the customer interface.",
+  "title": "aimnex Hotspot",
+  "wifi_name": "WIFIPAY WIFI",
+  "developers": "pride tech 0711971251",
+  "server": "NG6",
+  "logo": "ezlogo.png",
+
+  "lnmoapi": "https://aimnex.wifipay.africa/index.php?_route=wifipay2",
+  "lnmoapi1": "https://aimnex.wifipay.africa/index.php?_route=wifipay2",
+  "lnmoapi2": "https://aimnex.wifipay.africa/index.php?_route=mpesa/code",
+  "lnmoapi3": "https://aimnex.wifipay.africa/index.php?_route=wifipay",
+  "lnmoapi4": "https://google.com",
+  "lnmoapi5": "https://aimnex.wifipay.africa/index.php?_route=mpesa/reconnect",
+  "shortcode": "0",
+  "router": "1",
+
+  "paybill": 0,
+  "paybill_no": "0",
+  "quota": []
+}

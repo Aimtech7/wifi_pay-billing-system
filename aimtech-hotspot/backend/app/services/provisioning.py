@@ -178,19 +178,47 @@ class ProvisioningEngine:
         active_subs = sub_res.scalars().all()
         active_sub_ids = [str(s.id) for s in active_subs]
 
-        # Query router active users
+        # Collect active customer phones and MAC addresses
+        active_phones = set()
+        active_macs = set()
+        for sub in active_subs:
+            if sub.customer_id:
+                c_res = await self.db.execute(select(Customer).where(Customer.id == sub.customer_id))
+                cust = c_res.scalar_one_or_none()
+                if cust and cust.phone_number:
+                    active_phones.add(cust.phone_number)
+            if sub.device_id:
+                d_res = await self.db.execute(select(Device).where(Device.id == sub.device_id))
+                dev = d_res.scalar_one_or_none()
+                if dev and dev.mac_address:
+                    active_macs.add(dev.mac_address.upper())
+
+        # Query router active sessions
         router_sessions = await self.router_service.get_active_users(router)
 
-        # Find discrepancies
+        # 1. Re-provision failed DB subscriptions
         reconciled = 0
         for sub in active_subs:
             if sub.provisioning_status == "PROVISIONING_FAILED":
                 if await self.provision_subscription(sub.id):
                     reconciled += 1
 
+        # 2. Disconnect orphan router sessions not in active DB subscriptions
+        orphan_disconnected = 0
+        for sess in router_sessions:
+            s_user = sess.get("username")
+            s_mac = (sess.get("mac_address") or "").upper()
+            is_valid_user = s_user and s_user in active_phones
+            is_valid_mac = s_mac and s_mac in active_macs
+            if not is_valid_user and not is_valid_mac:
+                logger.info(f"[PROVISIONING RECONCILE] Disconnecting orphan router session user='{s_user}', mac='{s_mac}'")
+                await self.router_service.disconnect_user(router, mac_address=s_mac or None, username=s_user or None)
+                orphan_disconnected += 1
+
         return {
             "router_id": str(router_id),
             "db_active_subscriptions": len(active_subs),
             "router_active_sessions": len(router_sessions),
-            "reconciled_subscriptions": reconciled
+            "reconciled_subscriptions": reconciled,
+            "disconnected_orphan_sessions": orphan_disconnected
         }

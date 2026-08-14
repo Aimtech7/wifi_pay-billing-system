@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#1f2937">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Login</title>
+    <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
+    <link href="/dist/output.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.4.8/sweetalert2.all.min.js"></script>
+</head>
+
+<body class="flex items-center justify-center min-h-screen font-sans text-gray-100 bg-gray-900">
+
+    <!-- Optional JavaScript for advertisement -->
+    $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)
+
+    <div
+        class="max-w-lg p-6 mx-auto transition-transform duration-300 transform bg-gray-800 rounded-lg shadow-lg card3 login hover:scale-105">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-700">
+            <a href="$(link-orig)" class="flex items-center text-blue-400 hover:text-blue-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v9l4 4m-4-4h9"></path>
+                </svg>
+            </a>
+            <a href="$(link-logout)" class="flex items-center text-red-400 hover:text-red-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 9V5a2 2 0 00-2-2H5a2 2 0 00-2 2v4m4 0h9a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4m12 4l4-4-4-4m0 0L14 11">
+                    </path>
+                </svg>
+            </a>
+        </div>
+
+        <div class="py-10 text-center">
+            <p class="mb-4 text-6xl text-green-400 animate-pulse">
+                <svg class="w-16 h-16 mx-auto sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5H4.5">
+                    </path>
+                </svg>
+            </p>
+            <p class="mb-2 text-3xl font-bold">Success! You are now connected.</p>
+            <p class="text-lg font-semibold">You can now access the internet!</p>
+        </div>
+
+        <p class="py-2 m-5 text-sm text-center text-gray-400 uppercase">Your Balances</p>
+
+        <div class="flex items-center justify-between px-3 py-3 m-5 bg-blue-600 rounded-md">
+            <span class="flex items-center text-gray-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+                </svg>
+                Active Username Code
+            </span>
+            <span class="font-bold text-gray-100">$(username)</span>
+        </div>
+
+        <div class="flex items-center justify-between px-3 py-3 m-5 bg-gray-700 rounded-md">
+            <span class="flex items-center text-gray-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+                </svg>
+                WIFIPAY Data Balance
+            </span>
+            <span class="font-bold text-gray-100">$(remain-bytes-total-nice)</span>
+        </div>
+
+        <div class="flex items-center justify-between px-3 py-3 m-5 bg-gray-700 rounded-md">
+            <span class="flex items-center text-gray-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+                </svg>
+                WIFIPAY bytes up/down:
+            </span>
+            <span class="font-bold text-gray-100">$(bytes-in-nice) / $(bytes-out-nice)</span>
+        </div>
+
+        <div class="flex items-center justify-between px-3 py-3 m-5 bg-gray-700 rounded-md">
+            <span class="flex items-center text-gray-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+                </svg>
+                WIFIPAY connected / left:
+            </span>
+            <span class="font-bold text-gray-100">$(uptime) / $(session-time-left)</span>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="$(link-status)" target="_blank">
+                <button
+                    class="px-4 py-2 font-bold text-white transition-transform transform bg-blue-600 rounded hover:bg-blue-500 hover:scale-105">
+                    Continue
+                </button>
+            </a>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="italic text-gray-400">"The internet is a vast realm of opportunities, waiting to be explored.
+                Navigate wisely and connect meaningfully."</p>
+        </div>
+    </div>
+
+    <script src="jquery.min.js"></script>
+    <script src="swal.js"></script>
+    <script>
+        $(function () {
+            var title;
+            $.getJSON("prices.json", function (data) {
+                $("title, #wifi_name").text(data.title)
+            })
+        })
+
+    </script>
+</body>
+
+</html>

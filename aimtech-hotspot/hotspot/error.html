@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotSpot Error</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; }
+    .glass-card { background: rgba(15,23,42,.85); backdrop-filter: blur(20px); border: 1px solid rgba(71,85,105,.3); }
+  </style>
+</head>
+<body class="text-slate-100 flex items-center justify-center p-4">
+  <div class="w-full max-w-md mx-auto text-center">
+    <div class="glass-card rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/20 text-red-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      </div>
+      <h1 class="text-xl font-bold text-white uppercase">Connection Error</h1>
+      <p class="text-xs text-red-300">$(error)</p>
+      <p class="text-xs text-gray-400">If you need assistance, please contact customer support at 0705823941.</p>
+
+      <a href="login.html" class="inline-block w-full py-3 bg-slate-700 hover:bg-slate-600 font-bold text-white text-sm rounded-xl transition-all">
+        Return to Portal
+      </a>
+    </div>
+  </div>
+</body>
+</html>

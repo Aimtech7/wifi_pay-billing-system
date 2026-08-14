@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#1f2937" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Add meta refresh if needed -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Success Login</title>
+  <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
+  <!-- Link to Tailwind CSS -->
+  <link href="/dist/output.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.4.8/sweetalert2.all.min.js"></script>
+</head>
+
+<body class="flex items-center justify-center min-h-screen font-sans text-gray-100 bg-gray-900">
+  <!-- Optional JavaScript for advertisement -->
+  $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)
+
+  <div class="max-w-lg p-6 mx-auto bg-gray-800 rounded-lg shadow-lg card2 login">
+    <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-700">
+      <a href="https://wifipay.net" class="flex items-center text-blue-400 hover:text-blue-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 10h5v5H3v-5zM12 3h9v18h-9V3zM3 3h5v5H3V3zM12 10h9v5h-9v-5z"></path>
+        </svg>
+      </a>
+      <a href="http://wifipay.spot/logout" class="flex items-center text-red-400 hover:text-red-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M14 7l5 5m0 0l-5 5m5-5H3m10-6h4a2 2 0 012 2v12a2 2 0 01-2 2h-4m-4 0H5a2 2 0 01-2-2V5a2 2 0 012-2h5">
+          </path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="py-10 text-center">
+      <p class="mb-4 text-6xl text-green-400">
+        <svg class="w-16 h-16 mx-auto sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </p>
+      <p class="mb-2 text-3xl font-bold">Success! You are now connected.</p>
+      <p class="text-lg font-semibold">You can now access the internet!</p>
+    </div>
+
+    <p class="mb-4 text-sm font-semibold text-center text-gray-400 uppercase">Your Balances</p>
+
+    <div class="flex items-center justify-between px-4 py-3 mb-4 bg-blue-600 rounded-md">
+      <span class="flex items-center text-gray-200">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+        </svg>
+        Active Username Code
+      </span>
+      <span class="font-bold text-gray-100">$(username)</span>
+    </div>
+
+    <div class="flex items-center justify-between px-4 py-3 mb-4 bg-blue-600 rounded-md">
+      <span class="flex items-center text-gray-200">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 10h5v5H3v-5zM12 3h9v18h-9V3zM3 3h5v5H3V3zM12 10h9v5h-9v-5z"></path>
+        </svg>
+        Bundle will expire in
+      </span>
+      <span class="font-bold text-gray-100">$(session-time-left)</span>
+    </div>
+
+    <div class="flex items-center justify-between px-4 py-3 mb-4 bg-gray-700 rounded-md">
+      <span class="flex items-center text-sm text-gray-400">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+        </svg>
+        WIFIPAY Data Balance
+      </span>
+      <span class="font-bold text-gray-100">$(remain-bytes-total-nice)</span>
+    </div>
+
+    <div class="flex items-center justify-between px-4 py-3 mb-4 bg-gray-700 rounded-md">
+      <span class="flex items-center text-sm text-gray-400">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+        </svg>
+        WIFIPAY bytes up/down:
+      </span>
+      <span class="font-bold text-gray-100">$(bytes-in-nice) / $(bytes-out-nice)</span>
+    </div>
+
+    <div class="flex items-center justify-between px-4 py-3 mb-4 bg-gray-700 rounded-md">
+      <span class="flex items-center text-sm text-gray-400">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4.5l3.5 2"></path>
+        </svg>
+        WIFIPAY connected / left:
+      </span>
+      <span class="font-bold text-gray-100">$(uptime) / $(session-time-left)</span>
+    </div>
+
+    <div class="mt-8 text-center">
+      <blockquote class="pl-4 italic text-gray-400 border-l-4 border-gray-600">
+        "The best way to predict the future is to invent it." – Alan Kay
+      </blockquote>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from typing import Optional, List
-from sqlalchemy import String, Numeric, Integer, BigInteger, Boolean, DateTime
+from sqlalchemy import String, Numeric, Integer, BigInteger, Boolean, DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -22,10 +22,14 @@ class Package(Base):
     data_limit_unit: Mapped[str] = mapped_column(String(20), default="UNLIMITED", nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+
+    router_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("routers.id", ondelete="SET NULL"), nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     # Relationships
+    router: Mapped[Optional["Router"]] = relationship("Router")
     payments: Mapped[List["Payment"]] = relationship("Payment", back_populates="package")
     subscriptions: Mapped[List["Subscription"]] = relationship("Subscription", back_populates="package")
     vouchers: Mapped[List["Voucher"]] = relationship("Voucher", back_populates="package")

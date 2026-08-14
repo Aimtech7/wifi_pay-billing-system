@@ -25,7 +25,13 @@ async def get_current_admin(
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    user_id = payload.get("sub")
+    import uuid
+    user_id_raw = payload.get("sub")
+    try:
+        user_id = uuid.UUID(str(user_id_raw)) if user_id_raw else None
+    except (ValueError, TypeError):
+        user_id = user_id_raw
+
     stmt = select(AdminUser).where(AdminUser.id == user_id, AdminUser.is_active == True)
     result = await db.execute(stmt)
     user = result.scalar_one_or_none()

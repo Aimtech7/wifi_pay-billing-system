@@ -1,86 +1,87 @@
-import abc
 import uuid
-import random
+from abc import ABC, abstractmethod
 from typing import Dict, Any, Optional
+from pydantic import BaseModel
 
-class PaymentProvider(abc.ABC):
-    """Abstract Base Class for Payment Gateway Providers."""
+from app.core.config import settings
+from app.core.logging import logger
 
-    @abc.abstractmethod
+class PaymentProviderResponse(BaseModel):
+    success: bool
+    status: str  # PENDING, SUCCESS, FAILED, CANCELLED, TIMEOUT
+    checkout_request_id: Optional[str] = None
+    merchant_request_id: Optional[str] = None
+    provider_reference: Optional[str] = None
+    transaction_reference: Optional[str] = None
+    failure_reason: Optional[str] = None
+    raw_response: Optional[Dict[str, Any]] = None
+
+class PaymentProvider(ABC):
+    @abstractmethod
     async def initiate_stk_push(
         self,
         phone_number: str,
         amount: float,
-        account_reference: str,
-        transaction_desc: str
-    ) -> Dict[str, Any]:
-        """Initiate STK push request to customer mobile device."""
+        package_id: str,
+        customer_id: Optional[str] = None
+    ) -> PaymentProviderResponse:
         pass
 
-    @abc.abstractmethod
-    async def query_stk_status(self, checkout_request_id: str) -> Dict[str, Any]:
-        """Query status of STK push transaction."""
+    @abstractmethod
+    async def query_payment_status(self, checkout_request_id: str) -> PaymentProviderResponse:
         pass
+
 
 class MockPaymentProvider(PaymentProvider):
-    """Mock Payment Provider for testing and development without live M-Pesa API."""
-
-    def __init__(self):
-        self._transactions: Dict[str, Dict[str, Any]] = {}
-
+    """Mock payment provider for development, testing, and offline operations."""
     async def initiate_stk_push(
         self,
         phone_number: str,
         amount: float,
-        account_reference: str,
-        transaction_desc: str
-    ) -> Dict[str, Any]:
-        checkout_request_id = f"ws_CO_{uuid.uuid4().hex[:16]}"
-        merchant_request_id = f"MR_{uuid.uuid4().hex[:8]}"
+        package_id: str,
+        customer_id: Optional[str] = None
+    ) -> PaymentProviderResponse:
+        checkout_id = f"ws_CO_MOCK_{uuid.uuid4().hex[:12].upper()}"
+        merchant_id = f"MOCK_MERCHANT_{uuid.uuid4().hex[:8].upper()}"
+        logger.info(f"[MOCK PAYMENT] Initiated STK Push for {phone_number}, Amount: KES {amount}, CheckoutID: {checkout_id}")
 
-        self._transactions[checkout_request_id] = {
-            "merchant_request_id": merchant_request_id,
-            "checkout_request_id": checkout_request_id,
-            "phone_number": phone_number,
-            "amount": amount,
-            "status": "PENDING",
-            "attempts": 0
-        }
+        return PaymentProviderResponse(
+            success=True,
+            status="PENDING",
+            checkout_request_id=checkout_id,
+            merchant_request_id=merchant_id,
+            provider_reference=checkout_id,
+            raw_response={"mock": True, "ResponseCode": "0", "CustomerMessage": "Success. Request accepted for processing"}
+        )
 
-        return {
-            "MerchantRequestID": merchant_request_id,
-            "CheckoutRequestID": checkout_request_id,
-            "ResponseCode": "0",
-            "ResponseDescription": "Success. Request accepted for processing",
-            "CustomerMessage": "Success. Request accepted for processing"
-        }
+    async def query_payment_status(self, checkout_request_id: str) -> PaymentProviderResponse:
+        logger.info(f"[MOCK PAYMENT] Query status for CheckoutID: {checkout_request_id}")
+        return PaymentProviderResponse(
+            success=True,
+            status="SUCCESS",
+            checkout_request_id=checkout_request_id,
+            transaction_reference=f"R{uuid.uuid4().hex[:9].upper()}",
+            raw_response={"mock": True, "ResultCode": "0"}
+        )
 
     async def query_stk_status(self, checkout_request_id: str) -> Dict[str, Any]:
-        tx = self._transactions.get(checkout_request_id)
-        if not tx:
-            return {
-                "ResultCode": "1",
-                "ResultDesc": "Transaction not found"
-            }
-
-        tx["attempts"] += 1
-
-        # Simulate success after 1 poll attempt in mock mode
-        if tx["attempts"] >= 1:
-            tx["status"] = "SUCCESS"
-            mpesa_receipt = f"MOCK{uuid.uuid4().hex[:6].upper()}"
-            return {
-                "ResultCode": "0",
-                "ResultDesc": "The service request has been processed successfully.",
-                "MpesaReceiptNumber": mpesa_receipt,
-                "Amount": tx["amount"],
-                "PhoneNumber": tx["phone_number"]
-            }
-
+        """Queries mock payment status returning dictionary format compatible with ReconciliationService."""
+        logger.info(f"[MOCK PAYMENT] Query STK status for CheckoutID: {checkout_request_id}")
         return {
-            "ResponseCode": "4002",
-            "ResponseDescription": "Transaction is being processed"
+            "ResponseCode": "0",
+            "ResultCode": "0",
+            "ResultDesc": "The service request is processed successfully.",
+            "MerchantRequestId": f"REQ_{checkout_request_id[:8]}",
+            "CheckoutRequestId": checkout_request_id,
+            "MpesaReceiptNumber": f"REC_{uuid.uuid4().hex[:8].upper()}",
+            "status": "SUCCESS"
         }
 
-# Global Provider Instance (Swap with MpesaPaymentProvider in production)
-payment_provider: PaymentProvider = MockPaymentProvider()
+
+def get_payment_provider() -> PaymentProvider:
+    """Factory function returning active PaymentProvider instance based on environment settings."""
+    provider_name = settings.PAYMENT_PROVIDER.lower()
+    if provider_name == "daraja":
+        from app.services.mpesa_daraja import MpesaDarajaProvider
+        return MpesaDarajaProvider()
+    return MockPaymentProvider()

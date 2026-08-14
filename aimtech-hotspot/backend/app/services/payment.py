@@ -80,6 +80,8 @@ class MockPaymentProvider(PaymentProvider):
 
 def get_payment_provider() -> PaymentProvider:
     """Factory function returning active PaymentProvider instance based on environment settings."""
+    if getattr(settings, "ENVIRONMENT", "").lower() == "testing" or settings.PAYMENT_PROVIDER.lower() == "mock":
+        return MockPaymentProvider()
     provider_name = settings.PAYMENT_PROVIDER.lower()
     if provider_name == "daraja":
         from app.services.mpesa_daraja import MpesaDarajaProvider

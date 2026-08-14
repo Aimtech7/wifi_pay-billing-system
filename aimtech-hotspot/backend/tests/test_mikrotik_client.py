@@ -67,6 +67,31 @@ async def test_routeros_rest_client_operations():
 
 
 @pytest.mark.asyncio
+async def test_routeros_rest_client_error_handling():
+    client = RouterOSRestClient(host="192.168.88.1", port=443, username="admin", password="wrong_password")
+
+    # 1. Test 401 Auth Failed Exception
+    client._client = MagicMock()
+    client._client.request = AsyncMock(return_value=httpx.Response(401))
+    with pytest.raises(RouterOSException) as exc1:
+        await client.get_system_identity()
+    assert exc1.value.code == "AUTH_FAILED"
+
+    # 2. Test 500 Server Error Exception
+    client._client.request = AsyncMock(return_value=httpx.Response(500, text="Internal Server Error"))
+    with pytest.raises(RouterOSException) as exc2:
+        await client.get_system_resource()
+    assert exc2.value.code == "API_ERROR"
+
+    # 3. Test Timeout Exception
+    client._client.request = AsyncMock(side_effect=httpx.TimeoutException("Read timeout"))
+    with pytest.raises(RouterOSException) as exc3:
+        await client.get_hotspot_users()
+    assert exc3.value.code == "TIMEOUT"
+
+
+
+@pytest.mark.asyncio
 async def test_routeros_native_client_mock():
     sim = SimulatedRouterOS("Test-Native-Router")
     client = RouterOSNativeClient(host="192.168.88.1", port=8728, username="admin", password="password")

@@ -44,7 +44,7 @@ class Settings(BaseSettings):
 
     # MikroTik Integration
     MIKROTIK_ENABLED: bool = False
-    MIKROTIK_HOST: str = "10.66.148.49"
+    MIKROTIK_HOST: str = "10.5.50.1"
     MIKROTIK_PORT: int = 8728
     MIKROTIK_REST_PORT: int = 443
     MIKROTIK_USERNAME: str = "api_user"

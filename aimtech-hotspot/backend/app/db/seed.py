@@ -41,7 +41,7 @@ async def seed_data():
                 name="Primary Mock Router",
                 router_identifier="TEST-ROUTER-001",
                 location="Main HQ Office",
-                host="10.66.148.49",
+                host="10.5.50.1",
                 port=8728,
                 status="ONLINE",
                 is_active=True

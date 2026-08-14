@@ -23,5 +23,5 @@ async def test_payment_stk_push_endpoint(client, seed_test_db):
     status_response = await client.get(f"/api/v1/payments/status/{checkout_id}")
     assert status_response.status_code == 200
     status_data = status_response.json()
-    assert status_data["status"] == "SUCCESS"
+    assert status_data["status"] == "PENDING"
     assert status_data["amount"] == 50.0

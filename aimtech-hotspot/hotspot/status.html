@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wi-Fi Connection Status</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; }
+    .glass-card { background: rgba(15,23,42,.85); backdrop-filter: blur(20px); border: 1px solid rgba(71,85,105,.3); }
+  </style>
+</head>
+<body class="text-slate-100 flex items-center justify-center p-4">
+  <div class="w-full max-w-md mx-auto">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-16 h-16 mb-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h1 class="text-2xl font-black text-white">CONNECTED</h1>
+      <p class="text-xs text-gray-400">Aimtech High-Speed Internet Access</p>
+    </div>
+
+    <div class="glass-card rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-700/50 pb-3">
+        <span class="text-xs text-gray-400 font-medium">IP Address:</span>
+        <span class="text-sm font-mono text-emerald-400 font-bold">$(ip)</span>
+      </div>
+      <div class="flex justify-between items-center border-b border-slate-700/50 pb-3">
+        <span class="text-xs text-gray-400 font-medium">MAC Address:</span>
+        <span class="text-sm font-mono text-slate-200">$(mac)</span>
+      </div>
+      <div class="flex justify-between items-center border-b border-slate-700/50 pb-3">
+        <span class="text-xs text-gray-400 font-medium">Session Uptime:</span>
+        <span class="text-sm font-mono text-yellow-400 font-bold">$(uptime)</span>
+      </div>
+      <div class="flex justify-between items-center border-b border-slate-700/50 pb-3">
+        <span class="text-xs text-gray-400 font-medium">Data Transfer:</span>
+        <span class="text-sm font-mono text-slate-200">↓ $(bytes-out-nice) / ↑ $(bytes-in-nice)</span>
+      </div>
+      $(if session-time-left)
+      <div class="flex justify-between items-center border-b border-slate-700/50 pb-3">
+        <span class="text-xs text-gray-400 font-medium">Time Remaining:</span>
+        <span class="text-sm font-mono text-emerald-300 font-bold">$(session-time-left)</span>
+      </div>
+      $(endif)
+
+      <form action="$(link-logout)" name="logout" onSubmit="return openLogout()" class="pt-4">
+        <button type="submit" class="w-full py-3 bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-400 font-bold text-sm rounded-xl transition-all">
+          Disconnect Internet Access
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="portal-config.js"></script>
+  <script>
+    function openLogout() {
+      if (window.name != 'hotspot_status') return true;
+      open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=0,resizable=1,width=280,height=200');
+      window.close();
+      return false;
+    }
+  </script>
+</body>
+</html>

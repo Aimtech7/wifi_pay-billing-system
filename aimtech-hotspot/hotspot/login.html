@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Aimtech Wi-Fi Access Portal</title>
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+
+  <style>
+    * { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .glass-card {
+      background: rgba(15,23,42,.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(71,85,105,.3);
+    }
+    .emerald-glow {
+      box-shadow: 0 0 0 1px rgba(16,185,129,.2), 0 0 20px rgba(16,185,129,.15);
+    }
+    .input-dark {
+      background: rgba(30,41,59,.7);
+      border: 1px solid rgba(71,85,105,.4);
+      color: #f1f5f9;
+    }
+    .input-dark:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16,185,129,.2);
+      outline: none;
+    }
+    .spinner {
+      border: 3px solid rgba(255,255,255,.1);
+      border-top-color: #10b981;
+      border-radius: 50%;
+      width: 24px; height: 24px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="text-slate-100 flex items-center justify-center p-4">
+
+  <!-- MikroTik RouterOS CHAP Authentication Form -->
+  $(if chap-id)
+  <form name="sendin" action="$(link-login-only)" method="post" class="hidden">
+    <input type="hidden" name="username" />
+    <input type="hidden" name="password" />
+    <input type="hidden" name="dst" value="$(link-orig)" />
+    <input type="hidden" name="popup" value="true" />
+  </form>
+  <form name="sendinlogin" action="$(link-login-only)" method="post" class="hidden">
+    <input type="hidden" value="$(mac)" name="username" />
+    <input type="hidden" value="$(mac)" name="password" />
+    <input type="hidden" name="dst" value="$(link-orig)" />
+    <input type="hidden" name="popup" value="true" />
+  </form>
+
+  <script src="md5.js"></script>
+  <script>
+    function doLogin() {
+      if (document.login && document.login.username) {
+        document.sendin.username.value = document.login.username.value;
+        document.sendin.password.value = hexMD5("$(chap-id)" + document.login.username.value + "$(chap-challenge)");
+        document.sendin.submit();
+      }
+      return false;
+    }
+    function doLoginonpay() {
+      if (document.sendinlogin) {
+        document.sendinlogin.password.value = hexMD5("$(chap-id)" + document.sendinlogin.username.value + "$(chap-challenge)");
+        document.sendinlogin.submit();
+      }
+      return false;
+    }
+  </script>
+  $(endif)
+
+  <!-- Hidden RouterOS State Variables -->
+  <div class="hidden">
+    <input type="hidden" name="mac" id="mac" value="$(mac)">
+    <input type="hidden" name="ip" id="ip" value="$(ip)">
+    <input type="hidden" name="link_login_only" id="link_login_only" value="$(link-login-only)">
+    <input type="hidden" name="link_orig" id="link_orig" value="$(link-orig)">
+    <input type="hidden" name="error" id="error" value="$(error)">
+    <input type="hidden" name="chap_id" id="chap_id" value="$(chap-id)">
+    <input type="hidden" name="chap_challenge" id="chap_challenge" value="$(chap-challenge)">
+    <input type="hidden" name="router_identifier" id="router_identifier" value="RTR-DEFAULT">
+  </div>
+
+  <div class="w-full max-w-md mx-auto my-auto">
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-16 h-16 mb-3 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+        </svg>
+      </div>
+      <h1 class="text-2xl font-black text-white tracking-wide uppercase">AIMTECH WI-FI</h1>
+      <p class="text-xs text-gray-400 mt-1">Customer Support: <a href="tel:0705823941" class="text-emerald-400 font-bold hover:underline">0705823941</a></p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="glass-card rounded-2xl p-6 emerald-glow shadow-2xl">
+      <!-- Error Display -->
+      $(if error)
+      <div class="bg-red-500/20 border border-red-500/40 text-red-300 text-xs rounded-lg p-3 mb-4 flex items-center">
+        <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>$(error)</span>
+      </div>
+      $(endif)
+
+      <!-- Navigation Tabs -->
+      <div class="grid grid-cols-4 gap-1 bg-slate-900/60 p-1 rounded-xl mb-6 text-center text-xs font-semibold">
+        <button id="tab-btn-packages" class="py-2 rounded-lg bg-emerald-500 text-white shadow" onclick="switchTab('packages')">Plans</button>
+        <button id="tab-btn-voucher" class="py-2 rounded-lg text-gray-400 hover:text-white" onclick="switchTab('voucher')">Voucher</button>
+        <button id="tab-btn-reconnect" class="py-2 rounded-lg text-gray-400 hover:text-white" onclick="switchTab('reconnect')">Reconnect</button>
+        <button id="tab-btn-login" class="py-2 rounded-lg text-gray-400 hover:text-white" onclick="switchTab('login')">Login</button>
+      </div>
+
+      <!-- TAB 1: DATA PLANS -->
+      <div id="tab-packages" class="tab-content">
+        <h2 class="text-sm font-bold text-gray-200 uppercase tracking-wider mb-4 flex items-center">
+          <svg class="w-4 h-4 text-emerald-400 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Select an Internet Plan
+        </h2>
+        <div id="price_quota" class="grid grid-cols-2 gap-3">
+          <div class="col-span-2 text-center py-8">
+            <div class="spinner mx-auto mb-2"></div>
+            <p class="text-xs text-gray-400">Loading internet packages...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: VOUCHER -->
+      <div id="tab-voucher" class="tab-content hidden">
+        <h2 class="text-sm font-bold text-gray-200 uppercase tracking-wider mb-4">Redeem Prepaid Voucher</h2>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Voucher PIN Code:</label>
+            <input type="text" id="voucher_code" class="w-full input-dark rounded-xl px-4 py-3 text-sm font-mono tracking-widest text-center uppercase" placeholder="XXXX-XXXX" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Your Phone Number:</label>
+            <input type="tel" id="voucher_phone" class="w-full input-dark rounded-xl px-4 py-3 text-sm" placeholder="0712345678" />
+          </div>
+          <button onclick="window.redeemVoucher()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 font-bold text-white text-sm rounded-xl transition-all shadow-lg">
+            Activate Voucher
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: RECONNECT -->
+      <div id="tab-reconnect" class="tab-content hidden">
+        <h2 class="text-sm font-bold text-gray-200 uppercase tracking-wider mb-4">Reconnect Paid Subscription</h2>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Phone Number:</label>
+            <input type="tel" id="reconnect_phone" class="w-full input-dark rounded-xl px-4 py-3 text-sm" placeholder="0712345678" />
+          </div>
+          <div class="text-center text-xs text-gray-500 font-bold">OR</div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">M-Pesa Receipt Reference:</label>
+            <input type="text" id="reconnect_receipt" class="w-full input-dark rounded-xl px-4 py-3 text-sm font-mono uppercase text-center" placeholder="QGH123456" />
+          </div>
+          <button onclick="window.reconnectAccess()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 font-bold text-white text-sm rounded-xl transition-all shadow-lg">
+            Restore Connection
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 4: MEMBER LOGIN -->
+      <div id="tab-login" class="tab-content hidden">
+        <h2 class="text-sm font-bold text-gray-200 uppercase tracking-wider mb-4">HotSpot Member Login</h2>
+        <form name="login" action="$(link-login-only)" method="post" onSubmit="return doLogin()" class="space-y-4">
+          <input type="hidden" name="dst" value="$(link-orig)" />
+          <input type="hidden" name="popup" value="true" />
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Username / Voucher:</label>
+            <input type="text" name="username" class="w-full input-dark rounded-xl px-4 py-3 text-sm" placeholder="Username" required />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Password:</label>
+            <input type="password" name="password" class="w-full input-dark rounded-xl px-4 py-3 text-sm" placeholder="Password" />
+          </div>
+          <button type="submit" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 font-bold text-white text-sm rounded-xl transition-all shadow-lg">
+            Log In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-xs text-gray-500 mt-6">
+      &copy; 2026 Aimtech WiFiPay Platform. All rights reserved.
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="portal-config.js"></script>
+  <script src="portal.js"></script>
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+
+      const btnIds = ['packages', 'voucher', 'reconnect', 'login'];
+      btnIds.forEach(id => {
+        const btn = document.getElementById('tab-btn-' + id);
+        if (id === name) {
+          btn.className = "py-2 rounded-lg bg-emerald-500 text-white shadow";
+        } else {
+          btn.className = "py-2 rounded-lg text-gray-400 hover:text-white";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

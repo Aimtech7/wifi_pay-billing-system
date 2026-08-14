@@ -1,0 +1,1080 @@
+{
+  "quotes": [
+    {
+      "question": "Why can't data engineers become hat makers?",
+      "answer": "They can only guarantee two thirds of a CAP!"
+    },
+    {
+      "question": "Why did the computer go to the doctor?",
+      "answer": "Because it had a virus!"
+    },
+    {
+      "question": "Why don't programmers like nature?",
+      "answer": "It has too many bugs."
+    },
+    {
+      "question": "Why do Java developers wear glasses?",
+      "answer": "Because they don't see sharp!"
+    },
+    {
+      "question": "Why did the programmer quit his job?",
+      "answer": "Because he didn't get arrays."
+    },
+    {
+      "question": "Why did the website go to therapy?",
+      "answer": "It had too many issues."
+    },
+    {
+      "question": "Why can't you trust an atom?",
+      "answer": "Because they make up everything!"
+    },
+    {
+      "question": "Why was the math book sad?",
+      "answer": "It had too many problems."
+    },
+    {
+      "question": "Why do hackers love the internet?",
+      "answer": "Because it’s their playground."
+    },
+    {
+      "question": "Why don't secrets last on the internet?",
+      "answer": "Because the cloud always leaks."
+    },
+    {
+      "question": "Why did the scarecrow become a successful website owner?",
+      "answer": "Because he was outstanding in his field!"
+    },
+    {
+      "question": "Why do computers always get tired?",
+      "answer": "Because they run all day!"
+    },
+    {
+      "question": "Why is the internet like a refrigerator?",
+      "answer": "Because everyone keeps opening it to see if anything interesting has appeared."
+    },
+    {
+      "question": "How do you know if someone doesn't use social media?",
+      "answer": "Don't worry, they'll tell you."
+    },
+    {
+      "question": "What's the difference between the internet and real life?",
+      "answer": "On the internet, nobody knows you're a dog."
+    },
+    {
+      "question": "Why did the Wi-Fi go to therapy?",
+      "answer": "It had too many connection issues."
+    },
+    {
+      "question": "How is public opinion like the weather?",
+      "answer": "Everyone talks about it, but no one does anything about it."
+    },
+    {
+      "question": "What do you call a crowd of people staring at their phones?",
+      "answer": "A zombie apocalypse."
+    },
+    {
+      "question": "Why is the internet like a black hole?",
+      "answer": "Once you get sucked in, time seems to disappear."
+    },
+    {
+      "question": "How are memes and the flu similar?",
+      "answer": "They both spread rapidly through the population."
+    },
+    {
+      "question": "What's the most used language on the internet?",
+      "answer": "Typo."
+    },
+    {
+      "question": "Why did the public Wi-Fi network feel lonely?",
+      "answer": "Because it had trust issues."
+    },
+    {
+      "question": "Why can't data engineers become hat makers?",
+      "answer": "They can only guarantee two thirds of a CAP!"
+    },
+    {
+      "question": "Why did the computer go to the doctor?",
+      "answer": "Because it had a virus!"
+    },
+    {
+      "question": "Why don't programmers like nature?",
+      "answer": "It has too many bugs."
+    },
+    {
+      "question": "Why do Java developers wear glasses?",
+      "answer": "Because they don't see sharp!"
+    },
+    {
+      "question": "Why did the programmer quit his job?",
+      "answer": "Because he didn't get arrays."
+    },
+    {
+      "question": "Why did the website go to therapy?",
+      "answer": "It had too many issues."
+    },
+    {
+      "question": "Why can't you trust an atom?",
+      "answer": "Because they make up everything!"
+    },
+    {
+      "question": "Why was the math book sad?",
+      "answer": "It had too many problems."
+    },
+    {
+      "question": "Why do hackers love the internet?",
+      "answer": "Because it’s their playground."
+    },
+    {
+      "question": "Why don't secrets last on the internet?",
+      "answer": "Because the cloud always leaks."
+    },
+    {
+      "question": "Why did the scarecrow become a successful website owner?",
+      "answer": "Because he was outstanding in his field!"
+    },
+    {
+      "question": "Why do computers always get tired?",
+      "answer": "Because they run all day!"
+    },
+    {
+      "question": "Why was the JavaScript developer sad?",
+      "answer": "Because he didn't know how to 'null' his feelings."
+    },
+    {
+      "question": "Why did the server get a raise?",
+      "answer": "Because it was very responsive!"
+    },
+    {
+      "question": "Why don't skeletons fight each other?",
+      "answer": "They don't have the guts."
+    },
+    {
+      "question": "Why do programmers prefer dark mode?",
+      "answer": "Because the light attracts bugs."
+    },
+    {
+      "question": "Why don't robots like fast food?",
+      "answer": "Because they can't digest it!"
+    },
+    {
+      "question": "Why do spiders make great programmers?",
+      "answer": "Because they love the web!"
+    },
+    {
+      "question": "Why did the router cross the road?",
+      "answer": "To route to the other side."
+    },
+    {
+      "question": "Why was the computer cold?",
+      "answer": "Because it left its Windows open."
+    },
+    {
+      "question": "Why did the computer keep sneezing?",
+      "answer": "It had a byte of cold!"
+    },
+    {
+      "question": "Why did the database break up with the table?",
+      "answer": "It couldn't commit."
+    },
+    {
+      "question": "Why don't computers trust elevators?",
+      "answer": "Because they don't like to be pushed around."
+    },
+    {
+      "question": "Why do binary trees never get lost?",
+      "answer": "They always know where they stand."
+    },
+    {
+      "question": "Why did the Wi-Fi break up with the computer?",
+      "answer": "Too many connections."
+    },
+    {
+      "question": "Why did the hacker go broke?",
+      "answer": "He ran out of cache."
+    },
+    {
+      "question": "Why do passwords love a good workout?",
+      "answer": "Because they get stronger with resistance!"
+    },
+    {
+      "question": "Why don't internet cookies feel guilty?",
+      "answer": "Because they're meant to be taken."
+    },
+    {
+      "question": "Why did the internet go to school?",
+      "answer": "To get more bandwidth."
+    },
+    {
+      "question": "Why do programmers hate the outdoors?",
+      "answer": "There are too many bugs."
+    },
+    {
+      "question": "Why can't computers play hide and seek?",
+      "answer": "Because they can't hide their bytes!"
+    },
+    {
+      "question": "Why did the website get arrested?",
+      "answer": "For redirecting traffic!"
+    },
+    {
+      "question": "Why was the JavaScript developer confused?",
+      "answer": "He couldn't 'debug' his code."
+    },
+    {
+      "question": "Why do keyboards hate autumn?",
+      "answer": "Because they hate all the falling leaves!"
+    },
+    {
+      "question": "Why was the Wi-Fi so strong?",
+      "answer": "It worked out every day!"
+    },
+    {
+      "question": "Why did the search engine go to therapy?",
+      "answer": "It couldn't find itself."
+    },
+    {
+      "question": "Why did the computer go to art school?",
+      "answer": "To improve its drawing 'skills'."
+    },
+    {
+      "question": "Why do smart TVs hate jokes?",
+      "answer": "They don't want to be 'screened'."
+    },
+    {
+      "question": "Why did the smartphone break up with the charger?",
+      "answer": "Because it needed more space."
+    },
+    {
+      "question": "Why do browsers always feel lost?",
+      "answer": "They have too many tabs open."
+    },
+    {
+      "question": "Why do websites always go viral?",
+      "answer": "Because they catch bugs easily!"
+    },
+    {
+      "question": "Why was the computer a great musician?",
+      "answer": "It had the best 'bandwidth'."
+    },
+    {
+      "question": "Why do techies love nature?",
+      "answer": "Because it's full of 'bytes'."
+    },
+    {
+      "question": "Why did the server bring a ladder?",
+      "answer": "To reach the cloud!"
+    },
+    {
+      "question": "Why do apps love updates?",
+      "answer": "They get a 'refreshing' look!"
+    },
+    {
+      "question": "Why do tech support agents love puzzles?",
+      "answer": "Because they love 'solving' issues."
+    },
+    {
+      "question": "Why do hard drives never get lost?",
+      "answer": "They always have a backup plan."
+    },
+    {
+      "question": "Why was the AI sad?",
+      "answer": "It couldn't 'process' its feelings."
+    },
+    {
+      "question": "Why do coders make bad golfers?",
+      "answer": "They always miss the 'loops'."
+    },
+    {
+      "question": "Why was the hard drive shy?",
+      "answer": "It had too many 'secrets'."
+    },
+    {
+      "question": "Why did the developer take a break?",
+      "answer": "He needed to clear his 'cache'."
+    },
+    {
+      "question": "Why do monitors love horror movies?",
+      "answer": "Because they get a 'screening' every time."
+    },
+    {
+      "question": "Why did the website go to the gym?",
+      "answer": "To get more 'traffic'."
+    },
+    {
+      "question": "Why do firewalls love holidays?",
+      "answer": "Because they get to block out everything!"
+    },
+    {
+      "question": "Why do techies hate stairs?",
+      "answer": "Because they're always up and down."
+    },
+    {
+      "question": "Why was the computer calm during the storm?",
+      "answer": "Because it had a solid 'state'."
+    },
+    {
+      "question": "Why do networks love parties?",
+      "answer": "Because they get to 'connect'."
+    },
+    {
+      "question": "Why do keyboards hate secrets?",
+      "answer": "Because they always have to 'press' them out."
+    },
+    {
+      "question": "Why do computers love to dance?",
+      "answer": "Because they have great 'rhythms'."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It felt 'deprecated'."
+    },
+    {
+      "question": "Why do programmers love coffee?",
+      "answer": "It helps them 'debug' better."
+    },
+    {
+      "question": "Why was the server depressed?",
+      "answer": "It couldn't handle the 'load'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "Because they get to 'solve' them."
+    },
+    {
+      "question": "Why was the network calm?",
+      "answer": "It had a strong 'signal'."
+    },
+    {
+      "question": "Why do hackers love dark mode?",
+      "answer": "Because it keeps them 'invisible'."
+    },
+    {
+      "question": "Why do routers love directions?",
+      "answer": "Because they 'route' all the time."
+    },
+    {
+      "question": "Why did the algorithm go to school?",
+      "answer": "To improve its 'function'."
+    },
+    {
+      "question": "Why was the interface user-friendly?",
+      "answer": "It was designed with 'care'."
+    },
+    {
+      "question": "Why do browsers hate bookmarks?",
+      "answer": "Because they always get 'stuck'."
+    },
+    {
+      "question": "Why was the code scared?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies hate Mondays?",
+      "answer": "Because they have too many 'tasks'."
+    },
+    {
+      "question": "Why was the app rejected?",
+      "answer": "It didn't meet the 'requirements'."
+    },
+    {
+      "question": "Why do databases love queries?",
+      "answer": "Because they get to 'fetch' data."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'debugging' life."
+    },
+    {
+      "question": "Why was the file corrupted?",
+      "answer": "It went through too many 'errors'."
+    },
+    {
+      "question": "Why did the AI get a promotion?",
+      "answer": "It was very 'efficient'."
+    },
+    {
+      "question": "Why do websites hate errors?",
+      "answer": "Because they cause 'downtime'."
+    },
+    {
+      "question": "Why do programmers love recursion?",
+      "answer": "Because they get to 'repeat' themselves."
+    },
+    {
+      "question": "Why do clouds love the internet?",
+      "answer": "They get to 'store' all their data."
+    },
+    {
+      "question": "Why was the laptop happy?",
+      "answer": "It had a full 'charge'."
+    },
+    {
+      "question": "Why do techies hate slow connections?",
+      "answer": "Because they can't 'stream' properly."
+    },
+    {
+      "question": "Why do computers love shortcuts?",
+      "answer": "They save them 'time'."
+    },
+    {
+      "question": "Why did the program crash?",
+      "answer": "It couldn't handle the 'input'."
+    },
+    {
+      "question": "Why do coders love to cook?",
+      "answer": "Because they love 'recipes'."
+    },
+    {
+      "question": "Why was the website confused?",
+      "answer": "It had too many 'redirects'."
+    },
+    {
+      "question": "Why do developers love functions?",
+      "answer": "Because they get to 'return' results."
+    },
+    {
+      "question": "Why do coders love coffee?",
+      "answer": "Because it keeps them 'awake'."
+    },
+    {
+      "question": "Why do techies love night shifts?",
+      "answer": "Because they get to work 'in peace'."
+    },
+    {
+      "question": "Why was the server down?",
+      "answer": "It was overloaded with 'requests'."
+    },
+    {
+      "question": "Why do websites love cookies?",
+      "answer": "Because they 'store' all the data."
+    },
+    {
+      "question": "Why did the developer break up with the algorithm?",
+      "answer": "It was too 'complex'."
+    },
+    {
+      "question": "Why do networks love connections?",
+      "answer": "They get to 'share' information."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "Because they love to 'solve' problems."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It helps them 'stay awake'."
+    },
+    {
+      "question": "Why was the app rejected?",
+      "answer": "It didn't pass the 'tests'."
+    },
+    {
+      "question": "Why do servers love backups?",
+      "answer": "They never lose their 'data'."
+    },
+    {
+      "question": "Why did the algorithm go to the gym?",
+      "answer": "To 'optimize' its performance."
+    },
+    {
+      "question": "Why was the website offline?",
+      "answer": "It was under 'maintenance'."
+    },
+    {
+      "question": "Why do routers love travel?",
+      "answer": "Because they 'route' to different places."
+    },
+    {
+      "question": "Why was the app crashing?",
+      "answer": "It couldn't handle the 'load'."
+    },
+    {
+      "question": "Why do developers love functions?",
+      "answer": "Because they get to 'execute' code."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "Because they love to 'solve' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It helps them 'debug' better."
+    },
+    {
+      "question": "Why was the computer tired?",
+      "answer": "It had too many 'processes' running."
+    },
+    {
+      "question": "Why do programmers love recursion?",
+      "answer": "Because they get to 'repeat' themselves."
+    },
+    {
+      "question": "Why was the server down?",
+      "answer": "It couldn't handle the 'requests'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    },
+    {
+      "question": "Why was the code happy?",
+      "answer": "It was bug-free and 'clean'."
+    },
+    {
+      "question": "Why do techies love challenges?",
+      "answer": "They love 'solving' problems."
+    },
+    {
+      "question": "Why was the server overloaded?",
+      "answer": "It had too many 'requests'."
+    },
+    {
+      "question": "Why do techies love puzzles?",
+      "answer": "They love 'solving' them."
+    },
+    {
+      "question": "Why was the network slow?",
+      "answer": "It had too much 'traffic'."
+    },
+    {
+      "question": "Why do techies love coding?",
+      "answer": "Because they love 'creating' things."
+    },
+    {
+      "question": "Why was the software sad?",
+      "answer": "It was full of 'bugs'."
+    },
+    {
+      "question": "Why do techies love coffee?",
+      "answer": "It keeps them 'awake'."
+    }
+  ]
+}

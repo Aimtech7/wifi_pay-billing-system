@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logged Out</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; }
+    .glass-card { background: rgba(15,23,42,.85); backdrop-filter: blur(20px); border: 1px solid rgba(71,85,105,.3); }
+  </style>
+</head>
+<body class="text-slate-100 flex items-center justify-center p-4">
+  <div class="w-full max-w-md mx-auto text-center">
+    <div class="glass-card rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 text-yellow-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      </div>
+      <h1 class="text-xl font-bold text-white">YOU HAVE LOGGED OUT</h1>
+      <p class="text-xs text-gray-400">Session duration: <strong class="text-slate-200">$(uptime)</strong></p>
+      <p class="text-xs text-gray-400">Total data downloaded: <strong class="text-slate-200">$(bytes-out-nice)</strong></p>
+
+      <form action="$(link-login)" method="post" class="pt-4">
+        <button type="submit" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 font-bold text-white text-sm rounded-xl transition-all shadow-lg">
+          Log In Again / Buy Package
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

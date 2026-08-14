@@ -122,3 +122,47 @@ async def test_subscription_expiration_deprovisioning(db_session: AsyncSession, 
 
     await db_session.refresh(expired_sub)
     assert expired_sub.status == SubscriptionStatus.EXPIRED
+
+
+@pytest.mark.asyncio
+async def test_reconcile_router_state_orphan_disconnection(db_session: AsyncSession, seed_test_db: dict):
+    router = seed_test_db["router"]
+    package = seed_test_db["package"]
+    prov_engine = ProvisioningEngine(db_session)
+
+    # Seed active DB customer & subscription for 254712345678 / AA:BB:CC:11:22:33
+    cust = Customer(phone_number="254712345678", status="ACTIVE")
+    dev = Device(mac_address="AA:BB:CC:11:22:33", customer=cust)
+    db_session.add_all([cust, dev])
+    await db_session.flush()
+
+    active_sub = Subscription(
+        customer_id=cust.id,
+        package_id=package.id,
+        device_id=dev.id,
+        router_id=router.id,
+        status=SubscriptionStatus.ACTIVE,
+        provisioning_status="PROVISIONED",
+        started_at=datetime.utcnow(),
+        expires_at=datetime.utcnow() + timedelta(hours=24)
+    )
+    db_session.add(active_sub)
+    await db_session.commit()
+
+    # Mock get_active_users to return 1 legitimate session and 1 orphan session
+    mock_sessions = [
+        {"username": "254712345678", "mac_address": "AA:BB:CC:11:22:33"}, # Active customer
+        {"username": "254799999999", "mac_address": "FF:FF:FF:99:99:99"}  # Orphan session
+    ]
+
+    with patch.object(prov_engine.router_service, "get_active_users", new_callable=AsyncMock) as mock_get_users, \
+         patch.object(prov_engine.router_service, "disconnect_user", new_callable=AsyncMock) as mock_disconnect:
+        mock_get_users.return_value = mock_sessions
+        mock_disconnect.return_value = True
+
+        res = await prov_engine.reconcile_router_state(router.id)
+        assert res["router_active_sessions"] == 2
+        assert res["disconnected_orphan_sessions"] == 1
+        mock_disconnect.assert_called_once()
+
+

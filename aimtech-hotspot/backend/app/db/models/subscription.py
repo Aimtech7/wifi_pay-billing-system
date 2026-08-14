@@ -7,6 +7,14 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
+class SubscriptionStatus:
+    PENDING = "PENDING"
+    ACTIVE = "ACTIVE"
+    EXPIRED = "EXPIRED"
+    CANCELLED = "CANCELLED"
+    SUSPENDED = "SUSPENDED"
+    COMPLETED = "COMPLETED"
+
 class Subscription(Base):
     __tablename__ = "subscriptions"
 
@@ -17,7 +25,9 @@ class Subscription(Base):
     device_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("devices.id", ondelete="SET NULL"), nullable=True)
     router_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("routers.id", ondelete="SET NULL"), nullable=True)
 
-    status: Mapped[str] = mapped_column(String(20), default="ACTIVE", index=True, nullable=False)  # ACTIVE, EXPIRED, CANCELLED
+    status: Mapped[str] = mapped_column(String(20), default=SubscriptionStatus.ACTIVE, index=True, nullable=False)
+    provisioning_status: Mapped[str] = mapped_column(String(30), default="PROVISIONED", nullable=False)  # PROVISIONED, PROVISIONING_PENDING, PROVISIONING_FAILED
+
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True, nullable=False)
     data_limit: Mapped[int] = mapped_column(BigInteger, default=0, nullable=False)  # 0 = unlimited

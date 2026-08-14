@@ -1,243 +1,327 @@
 import uuid
 from datetime import datetime, timedelta
 from typing import Optional, Dict, Any
+from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
 
+from app.db.models.package import Package
 from app.db.models.customer import Customer
 from app.db.models.device import Device
-from app.db.models.package import Package
 from app.db.models.router import Router
-from app.db.models.payment import Payment
-from app.db.models.subscription import Subscription
-from app.db.models.session import UserSession
-from app.db.models.voucher import Voucher
-from app.core.exceptions import PackageNotFoundException, RouterNotFoundException, PaymentProcessingException, InvalidVoucherException
-from app.services.payment import payment_provider
-from app.services.router_service import router_service
+from app.db.models.payment import Payment, PaymentStatus
+from app.db.models.subscription import Subscription, SubscriptionStatus
+from app.db.models.revenue_entry import RevenueEntry
+from app.db.models.audit_log import AuditLog
+from app.core.phone import normalize_kenyan_phone
+from app.core.exceptions import AimtechException
 from app.core.logging import logger
+from app.services.payment import PaymentProvider, get_payment_provider
+from app.services.router_service import RouterService, MockRouterService
+
+class BillingException(AimtechException):
+    def __init__(self, message: str, code: str = "BILLING_ERROR"):
+        super().__init__(message=message, code=code)
 
 class BillingService:
-    """Authoritative Billing Engine Service handling subscriptions, payment initiation, and activation."""
+    def __init__(
+        self,
+        db: AsyncSession,
+        payment_provider: Optional[PaymentProvider] = None,
+        router_service: Optional[RouterService] = None
+    ):
+        self.db = db
+        self.payment_provider = payment_provider or get_payment_provider()
+        self.router_service = router_service or MockRouterService()
 
-    @staticmethod
-    async def get_or_create_customer(db: AsyncSession, phone_number: str) -> Customer:
-        """Resolve or create customer by phone number."""
-        stmt = select(Customer).where(Customer.phone_number == phone_number)
-        result = await db.execute(stmt)
+    async def _get_or_create_customer(self, phone_number: str) -> Customer:
+        normalized_phone = normalize_kenyan_phone(phone_number)
+        result = await self.db.execute(select(Customer).where(Customer.phone_number == normalized_phone))
         customer = result.scalar_one_or_none()
 
         if not customer:
-            customer = Customer(phone_number=phone_number)
-            db.add(customer)
-            await db.flush()
+            customer = Customer(
+                phone_number=normalized_phone,
+                status="ACTIVE"
+            )
+            self.db.add(customer)
+            await self.db.flush()
+            logger.info(f"Created new Customer record: {customer.id} ({normalized_phone})")
+
         return customer
 
-    @staticmethod
-    async def get_or_create_device(db: AsyncSession, mac_address: str, customer_id: Optional[uuid.UUID] = None) -> Device:
-        """Resolve or create device record by MAC address."""
-        stmt = select(Device).where(Device.mac_address == mac_address)
-        result = await db.execute(stmt)
+    async def _get_or_create_device(self, mac_address: str, customer_id: uuid.UUID) -> Device:
+        mac_clean = mac_address.upper().strip()
+        result = await self.db.execute(select(Device).where(Device.mac_address == mac_clean))
         device = result.scalar_one_or_none()
 
         if not device:
-            device = Device(mac_address=mac_address, customer_id=customer_id)
-            db.add(device)
-            await db.flush()
-        elif customer_id and not device.customer_id:
+            device = Device(
+                mac_address=mac_clean,
+                customer_id=customer_id
+            )
+            self.db.add(device)
+            await self.db.flush()
+        elif device.customer_id != customer_id:
             device.customer_id = customer_id
-            device.last_seen = datetime.utcnow()
-            await db.flush()
+            await self.db.flush()
+
         return device
 
-    @staticmethod
     async def initiate_payment(
-        db: AsyncSession,
-        package_id: uuid.UUID,
+        self,
         phone_number: str,
+        package_id: str,
         mac_address: str,
         router_identifier: str = "TEST-ROUTER-001"
     ) -> Dict[str, Any]:
         """
-        Initiates an M-Pesa payment STK push.
-        CRITICAL SECURITY RULE: The package price and duration are strictly retrieved from DB.
+        Initiates a payment for a WiFi package.
+        Server-side price authority: Price is fetched strictly from database.
         """
-        # 1. Server-side Package Price Lookup
-        stmt_pkg = select(Package).where(Package.id == package_id, Package.is_active == True)
-        res_pkg = await db.execute(stmt_pkg)
-        package = res_pkg.scalar_one_or_none()
+        # 1. Phone number validation
+        normalized_phone = normalize_kenyan_phone(phone_number)
+
+        # 2. Package validation & price authority
+        try:
+            pkg_uuid = package_id if isinstance(package_id, uuid.UUID) else uuid.UUID(str(package_id))
+        except (ValueError, TypeError, AttributeError):
+            raise BillingException("Invalid package ID format", code="INVALID_PACKAGE_ID")
+
+        result = await self.db.execute(select(Package).where(and_(Package.id == pkg_uuid, Package.is_active == True)))
+        package = result.scalar_one_or_none()
         if not package:
-            raise PackageNotFoundException()
+            raise BillingException("Requested package does not exist or is inactive", code="PACKAGE_NOT_FOUND")
 
-        # 2. Router Lookup
-        stmt_rtr = select(Router).where(Router.router_identifier == router_identifier)
-        res_rtr = await db.execute(stmt_rtr)
-        router = res_rtr.scalar_one_or_none()
-        if not router:
-            # Fallback for dev/testing mock router
-            router = Router(name="Default Test Router", router_identifier=router_identifier)
-            db.add(router)
-            await db.flush()
+        # 3. Router resolution
+        result = await self.db.execute(select(Router).where(Router.router_identifier == router_identifier))
+        router = result.scalar_one_or_none()
 
-        # 3. Customer & Device Resolution
-        customer = await BillingService.get_or_create_customer(db, phone_number)
-        device = await BillingService.get_or_create_device(db, mac_address, customer.id)
+        # 4. Resolve customer & device
+        customer = await self._get_or_create_customer(normalized_phone)
+        device = await self._get_or_create_device(mac_address, customer.id)
 
-        # 4. Initiate STK Push via Payment Provider Abstraction
-        stk_res = await payment_provider.initiate_stk_push(
-            phone_number=phone_number,
+        # 5. Idempotency Key
+        idempotency_key = f"IDEM_{uuid.uuid4().hex}"
+
+        # 6. Initiate STK Push via active PaymentProvider
+        provider_resp = await self.payment_provider.initiate_stk_push(
+            phone_number=normalized_phone,
             amount=float(package.price),
-            account_reference=f"WIFI-{mac_address[-4:]}",
-            transaction_desc=f"Payment for {package.name}"
+            package_id=str(package.id),
+            customer_id=str(customer.id)
         )
 
-        checkout_request_id = stk_res.get("CheckoutRequestID")
+        if not provider_resp.success:
+            raise BillingException(
+                message=provider_resp.failure_reason or "Payment initiation failed",
+                code="STK_INIT_FAILED"
+            )
 
-        # 5. Persist Payment Record in Database (State = PENDING)
+        # 7. Create Payment record (State: PENDING)
         payment = Payment(
             customer_id=customer.id,
             package_id=package.id,
             device_id=device.id,
-            router_id=router.id,
+            router_id=router.id if router else None,
             amount=package.price,
             currency=package.currency,
-            phone_number=phone_number,
-            status="PENDING",
-            provider="MOCK",
-            checkout_request_id=checkout_request_id
+            phone_number=normalized_phone,
+            status=PaymentStatus.PENDING,
+            provider="MPESA" if self.payment_provider.__class__.__name__ == "MpesaDarajaProvider" else "MOCK",
+            checkout_request_id=provider_resp.checkout_request_id,
+            merchant_request_id=provider_resp.merchant_request_id,
+            provider_reference=provider_resp.provider_reference,
+            idempotency_key=idempotency_key,
+            provisioning_status="NOT_PROVISIONED"
         )
-        db.add(payment)
-        await db.commit()
 
-        logger.info(f"[BILLING] Payment initiated ID={payment.id}, Amount={package.price} KES for Phone={phone_number}")
+        self.db.add(payment)
+        await self.db.commit()
+        await self.db.refresh(payment)
+
+        logger.info(f"Payment initiated: ID={payment.id}, Amount=KES {payment.amount}, CheckoutID={payment.checkout_request_id}")
 
         return {
-            "payment_id": payment.id,
-            "checkout_request_id": checkout_request_id,
-            "status": "PENDING",
-            "message": "STK Push initiated successfully."
+            "payment_id": str(payment.id),
+            "checkout_request_id": payment.checkout_request_id,
+            "amount": float(payment.amount),
+            "currency": payment.currency,
+            "status": payment.status,
+            "package_name": package.name
         }
 
-    @staticmethod
-    async def process_payment_status(db: AsyncSession, checkout_request_id: str) -> Payment:
-        """Poll and update payment status, triggering subscription activation upon success."""
-        stmt = select(Payment).where(Payment.checkout_request_id == checkout_request_id)
-        result = await db.execute(stmt)
+    async def process_payment_status(
+        self,
+        checkout_request_id: str,
+        status: str,
+        transaction_reference: Optional[str] = None,
+        failure_reason: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """
+        Idempotent Payment Callback / Webhook Processor.
+        Updates payment state, recognizes revenue, and provisions customer subscription.
+        """
+        result = await self.db.execute(select(Payment).where(Payment.checkout_request_id == checkout_request_id))
         payment = result.scalar_one_or_none()
+
         if not payment:
-            raise PaymentProcessingException("Payment record not found")
+            raise BillingException(f"No payment record found for CheckoutRequestID '{checkout_request_id}'", code="PAYMENT_NOT_FOUND")
 
-        # Idempotency check: if already completed, return existing record
-        if payment.status == "SUCCESS":
-            return payment
+        # IDEMPOTENCY CHECK: If payment is already finalized SUCCESS, return immediately without duplicate processing
+        if payment.status == PaymentStatus.SUCCESS:
+            logger.warning(f"[IDEMPOTENCY] Payment '{payment.id}' is already finalized SUCCESS. Skipping duplicate processing.")
+            return {
+                "payment_id": str(payment.id),
+                "status": payment.status,
+                "already_processed": True
+            }
 
-        # Query Provider Status
-        query_res = await payment_provider.query_stk_status(checkout_request_id)
-        result_code = str(query_res.get("ResultCode", "1"))
+        payment.updated_at = datetime.utcnow()
 
-        if result_code == "0":
-            payment.status = "SUCCESS"
-            payment.transaction_reference = query_res.get("MpesaReceiptNumber", f"REF-{uuid.uuid4().hex[:8]}")
+        if status == PaymentStatus.SUCCESS:
+            payment.status = PaymentStatus.SUCCESS
+            payment.transaction_reference = transaction_reference or payment.transaction_reference
             payment.completed_at = datetime.utcnow()
 
-            # Activate Subscription
-            await BillingService._activate_subscription(db, payment)
-            await db.commit()
-            logger.info(f"[BILLING] Payment SUCCESS for PaymentID={payment.id}, Ref={payment.transaction_reference}")
+            if not payment.customer_id:
+                customer = await self._get_or_create_customer(payment.phone_number)
+                payment.customer_id = customer.id
 
-        elif result_code != "4002": # 4002 = pending
-            payment.status = "FAILED"
-            payment.failure_reason = query_res.get("ResultDesc", "Payment Failed")
-            await db.commit()
+            # 1. Create Revenue Entry inside same DB Transaction
+            existing_rev = await self.db.execute(select(RevenueEntry).where(RevenueEntry.payment_id == payment.id))
+            if not existing_rev.scalar_one_or_none():
+                revenue_entry = RevenueEntry(
+                    payment_id=payment.id,
+                    customer_id=payment.customer_id,
+                    package_id=payment.package_id,
+                    router_id=payment.router_id,
+                    amount=payment.amount,
+                    currency=payment.currency,
+                    source="HOTSPOT_PACKAGE",
+                    recognized_at=datetime.utcnow()
+                )
+                self.db.add(revenue_entry)
 
-        return payment
+            # 2. Activate Subscription
+            subscription = await self.activate_subscription(
+                customer_id=payment.customer_id,
+                package_id=payment.package_id,
+                payment_id=payment.id,
+                device_id=payment.device_id,
+                router_id=payment.router_id
+            )
 
-    @staticmethod
-    async def _activate_subscription(db: AsyncSession, payment: Payment) -> Subscription:
-        """Internal helper: Provision entitlement subscription and activate router access."""
-        # Calculate Expiration Time
-        package = await db.get(Package, payment.package_id)
-        
-        duration_minutes = package.duration
-        if package.duration_unit == "HOURS":
-            duration_minutes = package.duration * 60
-        elif package.duration_unit == "DAYS":
-            duration_minutes = package.duration * 60 * 24
+            payment.provisioning_status = subscription.provisioning_status
+            logger.info(f"Payment SUCCESS for CheckoutID '{checkout_request_id}'. Subscription ID: {subscription.id}")
 
-        started_at = datetime.utcnow()
-        expires_at = started_at + timedelta(minutes=duration_minutes)
+        else:
+            payment.status = status
+            payment.failure_reason = failure_reason or f"Payment marked as {status}"
+            logger.info(f"Payment {status} for CheckoutID '{checkout_request_id}'")
 
-        # Create Subscription Record
+        await self.db.commit()
+        await self.db.refresh(payment)
+
+        return {
+            "payment_id": str(payment.id),
+            "status": payment.status,
+            "already_processed": False
+        }
+
+    async def activate_subscription(
+        self,
+        customer_id: uuid.UUID,
+        package_id: uuid.UUID,
+        payment_id: Optional[uuid.UUID] = None,
+        device_id: Optional[uuid.UUID] = None,
+        router_id: Optional[uuid.UUID] = None
+    ) -> Subscription:
+        """
+        Creates and provisions a subscription with PACKAGE STACKING policy support.
+        If customer has an existing ACTIVE subscription, extends expires_at from existing expiration.
+        """
+        # Fetch package details
+        pkg_res = await self.db.execute(select(Package).where(Package.id == package_id))
+        package = pkg_res.scalar_one_or_none()
+        if not package:
+            raise BillingException("Package not found for subscription activation", code="PACKAGE_NOT_FOUND")
+
+        # Calculate duration timedelta
+        unit = package.duration_unit.upper()
+        if unit == "MINUTES":
+            duration_delta = timedelta(minutes=package.duration)
+        elif unit == "DAYS":
+            duration_delta = timedelta(days=package.duration)
+        else:  # HOURS default
+            duration_delta = timedelta(hours=package.duration)
+
+        # PACKAGE STACKING CHECK: Look for active existing subscription for this customer
+        active_sub_res = await self.db.execute(
+            select(Subscription).where(
+                and_(
+                    Subscription.customer_id == customer_id,
+                    Subscription.status == SubscriptionStatus.ACTIVE,
+                    Subscription.expires_at > datetime.utcnow()
+                )
+            ).order_by(Subscription.expires_at.desc())
+        )
+        existing_active_sub = active_sub_res.scalars().first()
+
+        now_utc = datetime.utcnow()
+        if existing_active_sub:
+            # Queue/Extend after existing expiration
+            started_at = existing_active_sub.expires_at
+            expires_at = started_at + duration_delta
+            logger.info(f"[PACKAGE STACKING] Customer {customer_id} has active subscription ending at {started_at}. Extended to {expires_at}")
+        else:
+            started_at = now_utc
+            expires_at = started_at + duration_delta
+
         subscription = Subscription(
-            customer_id=payment.customer_id,
-            package_id=payment.package_id,
-            payment_id=payment.id,
-            device_id=payment.device_id,
-            router_id=payment.router_id,
-            status="ACTIVE",
+            customer_id=customer_id,
+            package_id=package_id,
+            payment_id=payment_id,
+            device_id=device_id,
+            router_id=router_id,
+            status=SubscriptionStatus.ACTIVE,
             started_at=started_at,
             expires_at=expires_at,
-            data_limit=package.data_limit
+            data_limit=package.data_limit,
+            data_used=0,
+            provisioning_status="PROVISIONING_PENDING"
         )
-        db.add(subscription)
-        await db.flush()
+        self.db.add(subscription)
+        await self.db.flush()
 
-        # Resolve Device & Router for Mock/Physical Activation
-        device = await db.get(Device, payment.device_id) if payment.device_id else None
-        router = await db.get(Router, payment.router_id) if payment.router_id else None
-        
-        mac_addr = device.mac_address if device else "00:00:00:00:00:00"
-        rtr_id = router.router_identifier if router else "TEST-ROUTER-001"
+        # Provision User Access via RouterService
+        device_mac = "AA:BB:CC:DD:EE:FF"
+        router_identifier = "TEST-ROUTER-001"
 
-        # Trigger Router Activation Abstraction
-        await router_service.activate_user(
-            router_id=rtr_id,
-            mac_address=mac_addr,
-            profile=package.name
-        )
+        if device_id:
+            dev_res = await self.db.execute(select(Device).where(Device.id == device_id))
+            dev = dev_res.scalar_one_or_none()
+            if dev:
+                device_mac = dev.mac_address
 
-        return subscription
+        if router_id:
+            r_res = await self.db.execute(select(Router).where(Router.id == router_id))
+            r = r_res.scalar_one_or_none()
+            if r:
+                router_identifier = r.router_identifier
 
-    @staticmethod
-    async def redeem_voucher(db: AsyncSession, code: str, mac_address: str, router_identifier: str) -> Subscription:
-        """Validate and redeem a prepaid voucher code."""
-        stmt = select(Voucher).where(Voucher.code == code, Voucher.status == "AVAILABLE")
-        result = await db.execute(stmt)
-        voucher = result.scalar_one_or_none()
-
-        if not voucher:
-            raise InvalidVoucherException("Voucher code is invalid or has already been used.")
-
-        # Update Voucher Record
-        voucher.status = "USED"
-        voucher.used_by_mac = mac_address
-        voucher.used_at = datetime.utcnow()
-
-        # Create Customer & Device
-        customer = await BillingService.get_or_create_customer(db, f"VOUCHER-{code}")
-        device = await BillingService.get_or_create_device(db, mac_address, customer.id)
-        
-        # Package Lookup
-        package = await db.get(Package, voucher.package_id)
-
-        # Create Payment Audit Record for Voucher Redemption
-        payment = Payment(
-            customer_id=customer.id,
-            package_id=package.id,
-            device_id=device.id,
-            amount=0.00,
-            currency=package.currency,
-            phone_number=customer.phone_number,
-            status="SUCCESS",
-            provider="VOUCHER",
-            transaction_reference=f"VOUCHER-{code}",
-            completed_at=datetime.utcnow()
-        )
-        db.add(payment)
-        await db.flush()
-
-        # Activate Subscription
-        subscription = await BillingService._activate_subscription(db, payment)
-        await db.commit()
+        try:
+            target_router = r if r else router_identifier
+            provision_ok = await self.router_service.activate_user(
+                router=target_router,
+                mac_address=device_mac,
+                profile=package.name
+            )
+            if provision_ok:
+                subscription.provisioning_status = "PROVISIONED"
+            else:
+                subscription.provisioning_status = "PROVISIONING_FAILED"
+        except Exception as e:
+            logger.error(f"Router provisioning exception: {str(e)}")
+            subscription.provisioning_status = "PROVISIONING_FAILED"
 
         return subscription

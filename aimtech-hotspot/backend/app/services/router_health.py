@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, Any, List, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -25,10 +25,11 @@ class RouterHealthService:
         health = await self.router_service.get_router_health(router)
         status = health.get("status", "OFFLINE")
 
+        now_utc = datetime.now(timezone.utc)
         router.status = status
-        router.updated_at = datetime.utcnow()
+        router.updated_at = now_utc
         if status == "ONLINE":
-            router.last_seen = datetime.utcnow()
+            router.last_seen = now_utc
             router.ros_version = health.get("ros_version", router.ros_version)
             router.cpu_load = health.get("cpu_load", router.cpu_load)
             router.memory_usage = health.get("memory_usage", router.memory_usage)
@@ -75,7 +76,7 @@ class RouterHealthService:
             return {"success": False, "message": "Unauthorized router secret"}
 
         router.status = "ONLINE"
-        router.last_seen = datetime.utcnow()
+        router.last_seen = datetime.now(timezone.utc)
         if ros_version:
             router.ros_version = ros_version
         if cpu_load is not None:

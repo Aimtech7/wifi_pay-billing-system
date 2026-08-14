@@ -147,7 +147,9 @@ class BillingService:
             "amount": float(payment.amount),
             "currency": payment.currency,
             "status": payment.status,
-            "package_name": package.name
+            "package_name": package.name,
+            "customer_phone": normalized_phone,
+            "message": "STK push initiated. Please enter M-Pesa PIN on your phone."
         }
 
     async def process_payment_status(
